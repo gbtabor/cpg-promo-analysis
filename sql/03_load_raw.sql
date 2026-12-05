@@ -23,7 +23,7 @@
 --                      transaction_data 524,950
 -- =============================================================================
 
--- Source: store_lookup.csv (79 rows expected)
+-- Source: store_lookup.csv (79 rows expected; 77 unique stores, deduplicated in the clean layer)
 TRUNCATE raw.store_lookup;
 \copy raw.store_lookup FROM 'data/working/store_lookup.csv' WITH (FORMAT csv, HEADER true)
 

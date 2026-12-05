@@ -18,7 +18,7 @@
 
 CREATE SCHEMA IF NOT EXISTS raw;
 
--- Source: "dh Store Lookup" sheet (79 rows expected)
+-- Source: "dh Store Lookup" sheet (79 rows expected; 77 unique stores, deduplicated in the clean layer)
 DROP TABLE IF EXISTS raw.store_lookup;
 
 CREATE TABLE raw.store_lookup (
