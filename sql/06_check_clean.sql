@@ -2,8 +2,10 @@
 -- 06_check_clean.sql
 -- Project: CPG Promotion Effectiveness (dunnhumby Breakfast at the Frat)
 -- Purpose: Verify the clean layer built correctly: row counts, the
---          duplicate-store fix, holiday weeks, and that no units were lost
---          converting from raw to clean.
+--          duplicate-store fix, holiday weeks, that no units were lost
+--          converting from raw to clean, the promo flag combinations
+--          (check #5), and missing values that would break the price math
+--          (check #6).
 --
 -- Before you run: 05_build_clean.sql has been run.
 --
@@ -66,3 +68,20 @@ SELECT feature, display, tpr_only, COUNT(*)
 FROM clean.fact_sales
 GROUP BY feature, display, tpr_only
 ORDER BY COUNT(*) DESC;
+
+
+-- -----------------------------------------------------------------------------
+-- 6. Missing or zero values that would break the promo math
+--    (lift and discount % divide by base_price)
+--    Expected: 208 (price NULL 23, base_price NULL 185; no zero base prices).
+--    These blanks come from the source file. The 185 missing base prices
+--    fall in display/feature weeks; the 23 missing prices all have $0 spend,
+--    so price can't be derived as spend / units. All 208 are kept for
+--    unit-based lift and excluded only from price calculations.
+-- -----------------------------------------------------------------------------
+SELECT COUNT(*)
+FROM clean.fact_sales
+WHERE units IS NULL
+   OR price IS NULL
+   OR base_price IS NULL
+   OR base_price = 0;

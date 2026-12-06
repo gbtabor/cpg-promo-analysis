@@ -70,9 +70,9 @@ SELECT
         WHEN COUNT(DISTINCT seg_value_name) > 1 THEN 'UNKNOWN'
         ELSE MAX(seg_value_name)
     END,
-    MAX(parking_space_qty)::INTEGER,
-    MAX(sales_area_size_num)::INTEGER,
-    MAX(avg_weekly_baskets)::NUMERIC(10,2)
+    MAX(parking_space_qty::INTEGER),
+    MAX(sales_area_size_num::INTEGER),
+    MAX(avg_weekly_baskets::NUMERIC(10,2))
 FROM raw.store_lookup
 GROUP BY store_id;
 
