@@ -181,3 +181,54 @@ SELECT
 FROM weeks w
 LEFT JOIN clean.holiday_calendar h
     ON h.holiday_date BETWEEN w.week_end_date - 6 AND w.week_end_date;
+
+-- -----------------------------------------------------------------------------
+-- fact_sales
+-- -----------------------------------------------------------------------------
+CREATE TABLE clean.fact_sales (
+    week_end_date DATE,
+    store_num INTEGER,
+    upc TEXT,
+    units INTEGER,
+    visits INTEGER,
+    households INTEGER,
+    spend NUMERIC(10,2),
+    price NUMERIC(10,2),
+    base_price NUMERIC(10,2),
+    feature BOOLEAN,
+    display BOOLEAN,
+    tpr_only BOOLEAN,
+    PRIMARY KEY (week_end_date, store_num, upc),
+    FOREIGN KEY (week_end_date) REFERENCES clean.dim_week (week_end_date),
+    FOREIGN KEY (store_num) REFERENCES clean.dim_store (store_num),
+    FOREIGN KEY (upc) REFERENCES clean.dim_product (upc)
+);
+
+INSERT INTO clean.fact_sales (
+    week_end_date,
+    store_num,
+    upc,
+    units,
+    visits,
+    households,
+    spend,
+    price,
+    base_price,
+    feature,
+    display,
+    tpr_only
+)
+SELECT 
+    week_end_date::DATE,
+    store_num::INTEGER,
+    upc,
+    units::INTEGER,
+    visits::INTEGER,
+    hhs::INTEGER,
+    spend::NUMERIC(10,2),
+    price::NUMERIC(10,2),
+    base_price::NUMERIC(10,2),
+    feature::BOOLEAN,
+    display::BOOLEAN,
+    tpr_only::BOOLEAN
+FROM raw.transaction_data;
