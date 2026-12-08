@@ -39,3 +39,24 @@ WHERE s.promo_type <> 'No promo'
   AND s.is_outlier = FALSE
 GROUP BY s.promo_type
 ORDER BY lift DESC;
+
+-- -----------------------------------------------------------------------------
+-- 2. Lift by category and promo type
+--    Expected: 16 rows (4 categories x 4 promo types)
+-- -----------------------------------------------------------------------------
+SELECT
+    s.category,
+    s.promo_type,
+    COUNT(*) AS promo_weeks,
+    SUM(s.units) AS promo_units,
+    ROUND(SUM(b.baseline_units), 0) AS baseline_units,
+    ROUND(SUM(s.units) / SUM(b.baseline_units) - 1, 3) AS lift
+FROM analysis.v_sales s
+JOIN analysis.v_baseline b
+    ON s.store_num = b.store_num
+   AND s.upc = b.upc
+WHERE s.promo_type <> 'No promo'
+  AND s.is_holiday = FALSE
+  AND s.is_outlier = FALSE
+GROUP BY s.promo_type, s.category
+ORDER BY s.category, lift DESC;
