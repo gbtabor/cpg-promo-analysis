@@ -109,6 +109,7 @@ ORDER BY lift DESC;
 -- 4. Baseline minimum of 10 normal weeks instead of 13
 --    Expected: Feature + display 3.287, Feature only 1.861,
 --              Display only 0.689, TPR only 0.248
+--    Same as the main result: the 13-week rule doesn't drive the findings.
 -- -----------------------------------------------------------------------------
 WITH baseline AS (
     SELECT
