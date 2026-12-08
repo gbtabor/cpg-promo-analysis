@@ -1,8 +1,9 @@
 -- =============================================================================
 -- 10_lift.sql
 -- Project: CPG Promotion Effectiveness (dunnhumby Breakfast at the Frat)
--- Purpose: Measure lift by promo type: how many more units sell in promo
---          weeks than in a normal week for the same store and product.
+-- Purpose: Measure lift by promo type, and broken down by category and
+--          by store segment: how many more units sell in promo weeks than
+--          in a normal week for the same store and product.
 --          - Promo weeks: any promo_type except 'No promo', excluding
 --            holiday weeks and bulk-purchase outliers (same rules as the
 --            baseline, so both sides are measured alike).
