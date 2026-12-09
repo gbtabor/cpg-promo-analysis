@@ -4,7 +4,7 @@ Which in-store promotions actually sell extra product, where do they work best, 
 
 This project analyzes 156 weeks of retail sales data (dunnhumby's *Breakfast at the Frat*) the way a category or revenue-management analyst at a food or consumer-goods company would: build a clean data model, measure promotion lift against a normal-week baseline, test whether the results hold up, and turn them into recommendations.
 
-**Tools:** PostgreSQL (data model and analysis), Excel (pivot tables, XLOOKUP, SUMIFS, Power Query), Power BI (DAX measures, dashboard connected directly to PostgreSQL)
+**Tools:** PostgreSQL (data model and analysis), Python/pandas (data export), Excel (pivot tables, XLOOKUP, SUMIFS, Power Query), Power BI (DAX measures, dashboard connected directly to PostgreSQL)
 
 ![Power BI dashboard](docs/images/powerbi_dashboard.png)
 
@@ -120,7 +120,11 @@ Connected directly to the PostgreSQL view (Import mode), with eight DAX measures
 ## Reproduce it
 
 1. **Get the data:** download *Breakfast at the Frat* from [dunnhumby Source Files](https://www.dunnhumby.com/source-files/) (free, registration required) and save it in `data/raw/`.
-2. **Export three CSVs** from a working copy of the workbook into `data/working/`: `store_lookup.csv`, `products_lookup.csv`, `transaction_data.csv`. Remove each sheet's title row and blank rows, and use ISO dates (YYYY-MM-DD). Don't open the CSVs in Excel afterward, because Excel reformats UPCs and dates.
+2. **Export the three CSVs** with the Python script (needs pandas and openpyxl: `pip install -r requirements.txt`). From the project folder:
+   ```
+   python scripts/export_csvs.py
+   ```
+   It reads the original workbook, skips each sheet's title row, drops blank rows and columns, keeps every value as text (so UPCs keep their exact form) and writes ISO dates. Expected output: 79, 58 and 524,950 rows. Don't open the CSVs in Excel afterward, because Excel reformats UPCs and dates. The script reproduces the original manual export exactly: same row counts and the same unit total (10,293,354) after loading.
 3. **Run the SQL scripts in order** (PostgreSQL). `01` runs from the default `postgres` database. `03` and the export in `13` use psql's `\copy`, so run them in SQL Shell from the project folder (`\cd` to the folder, then `\i sql/03_load_raw.sql`).
 
 | Script | What it does |
@@ -152,11 +156,13 @@ Each script lists its expected results in comments, so you can check every step.
 
 ```
 cpg-promo-analysis/
+├── scripts/        export_csvs.py: workbook → the three CSVs
 ├── sql/            numbered scripts, run in order (01–13)
 ├── docs/
 │   ├── erd.drawio  editable data model diagram
 │   ├── erd.png
 │   └── images/     workbook and dashboard screenshots
+├── requirements.txt  Python packages for the export script
 └── data/           not in Git (dunnhumby's data; see "Reproduce it")
 ```
 
