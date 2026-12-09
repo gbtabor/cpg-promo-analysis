@@ -17,6 +17,7 @@ import pandas as pd
 
 SOURCE = Path("data/raw/breakfast_at_the_frat.xlsx")
 OUT_DIR = Path("data/working")
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # sheet name in the workbook -> CSV file name
 SHEETS = {
